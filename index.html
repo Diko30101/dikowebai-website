@@ -193,6 +193,9 @@ footer a{color:#fff;font-weight:700}
 @media (hover:hover){
   .card:hover,.step:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(10,74,54,.12)}
 }
+/* GSAP takes over hero + bubbles when loaded (CSS stays as fallback) */
+html.gsap-on .hero h1,html.gsap-on .hero .lead,html.gsap-on .hero .hero-ctas,html.gsap-on .hero .hero-points,html.gsap-on .hero .phone-mock,html.gsap-on .phone-mock .msg{animation:none}
+html.gsap-on .hero h1 .w{display:inline-block;will-change:transform}
 </style>
 </head>
 <body>
@@ -400,6 +403,8 @@ footer a{color:#fff;font-weight:700}
 </div>
 </div>
 
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
 <script>
 /* Scroll reveal: gentle fade-rise as sections enter view */
 (function(){
@@ -477,6 +482,25 @@ document.getElementById('quoteForm').addEventListener('submit', function(e){
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay.classList.contains('show')) closePromo(); });
   var cta = document.getElementById('promoCta');
   if (cta) cta.addEventListener('click', closePromo);
+})();
+/* GSAP: hero word-stagger, chat bubbles, hero parallax on scroll */
+(function(){
+  if (!window.gsap) return; /* CSS animations stay as fallback */
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('gsap-on');
+  var h1 = document.querySelector('.hero h1');
+  if (h1) {
+    var words = h1.textContent.trim().split(/\s+/);
+    h1.innerHTML = words.map(function(w){ return '<span class="w">' + w + '</span>'; }).join(' ');
+    gsap.from('.hero h1 .w', {y: 18, opacity: 0, duration: .6, ease: 'power2.out', stagger: .05});
+  }
+  gsap.from(['.hero .lead', '.hero .hero-ctas', '.hero .hero-points', '.hero .phone-mock'], {y: 16, opacity: 0, duration: .7, ease: 'power2.out', stagger: .1, delay: .35});
+  gsap.from('.phone-mock .msg', {y: 8, scale: .98, opacity: 0, duration: .45, ease: 'power2.out', stagger: .6, delay: 1.0});
+  if (window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to('.hero .phone-mock', {yPercent: -6, ease: 'none',
+      scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
+  }
 })();
 </script>
 <link rel="stylesheet" href="diko-assistant.css">
