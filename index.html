@@ -24,7 +24,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16.5px}
 a{color:inherit}
-h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h1,h2,h3{line-height:1.3;letter-spacing:-.02em}
 h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
 h1{font-size:clamp(2.4rem,7vw,4.2rem);margin:0}
 h2{font-size:clamp(1.9rem,5vw,2.7rem);margin:0 0 .5rem}
@@ -58,11 +58,29 @@ p{margin:.5rem 0}
   .brand{min-width:0;flex:1 1 auto}
   .brand>span{min-width:0}
 }
-.hero{padding:48px 0 36px;background:linear-gradient(180deg,var(--bg-soft),var(--bg));border-bottom:1px solid var(--line);overflow:hidden}
+.hero{padding:48px 0 36px;border-bottom:1px solid var(--line);overflow:hidden;background-color:var(--bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(rgba(10,74,54,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(10,74,54,.05) 1px,transparent 1px),
+    radial-gradient(560px 420px at 88% -10%,rgba(14,107,79,.28),transparent 70%),
+    radial-gradient(480px 380px at 5% 110%,rgba(245,184,31,.34),transparent 70%),
+    radial-gradient(700px 500px at 50% 120%,rgba(14,107,79,.14),transparent 70%),
+    linear-gradient(180deg,var(--bg-soft),var(--bg));
+  background-size:160px 160px,56px 56px,56px 56px,auto,auto,auto,auto;
+  background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0;
+  background-repeat:repeat,repeat,repeat,no-repeat,no-repeat,no-repeat,no-repeat}
+@media (prefers-color-scheme: dark){.hero{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),
+    radial-gradient(560px 420px at 88% -10%,rgba(18,128,95,.48),transparent 70%),
+    radial-gradient(480px 380px at 5% 110%,rgba(245,184,31,.32),transparent 70%),
+    radial-gradient(700px 500px at 50% 120%,rgba(14,107,79,.24),transparent 70%),
+    linear-gradient(180deg,var(--bg-soft),var(--bg))}}
 .hero-grid{display:grid;gap:28px}
 @media(min-width:900px){.hero-grid{grid-template-columns:1.1fr .9fr;align-items:center}}
-.eyebrow{display:inline-flex;gap:6px;align-items:center;background:var(--emerald-light);color:var(--emerald);font-weight:800;font-size:.82rem;padding:6px 12px;border-radius:999px;letter-spacing:.02em}
-@media(prefers-color-scheme:dark){.eyebrow{color:#8ee0b5}}
 .lead{font-size:1.14rem;color:var(--muted);max-width:36rem;margin-top:14px}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .hero-points{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:.92rem;font-weight:600}
@@ -76,12 +94,10 @@ p{margin:.5rem 0}
 section{padding:52px 0}
 .section-head{max-width:680px;margin-bottom:28px}
 .section-head p{color:var(--muted);font-size:1.05rem}
-.kicker{font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .grid{display:grid;gap:16px}
 @media(min-width:700px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
 .card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 2px 12px rgba(0,0,0,.03)}
 .card p{color:var(--muted);font-size:.96rem}
-.icon{width:44px;height:44px;border-radius:12px;background:var(--emerald-light);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
 .problem{background:var(--emerald);color:#eafaf1}
 .problem h2{color:#fff}.problem .section-head p{color:#c8e6d5}.problem .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff;box-shadow:none}.problem .card p{color:#d6efe0}
 .problem .icon{background:rgba(255,255,255,.14)}
@@ -89,7 +105,7 @@ section{padding:52px 0}
 .service-card ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.95rem}
 .service-card li{margin:4px 0}
 .why{margin-top:12px;background:var(--gold-bg);border-radius:12px;padding:10px 12px;font-size:.9rem;font-weight:600}
-.sample-visual{height:170px;border-radius:12px;margin-bottom:14px;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:800;line-height:1.2}
+.sample-visual{height:170px;border-radius:12px;margin-bottom:14px;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:800;line-height:1.35}
 .sv1{background:linear-gradient(135deg,#0a4a36,#12805f)}
 .sv2{background:linear-gradient(135deg,#7c2d12,#c2410c)}
 .sv3{background:linear-gradient(135deg,#1e3a5f,#2563eb)}
@@ -129,12 +145,54 @@ footer a{color:#fff;font-weight:700}
 .promo-close:hover{background:var(--emerald-light)}
 .promo-title{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.9rem;letter-spacing:.04em;color:var(--emerald);margin:0 0 6px}
 @media(prefers-color-scheme:dark){.promo-title{color:#8ee0b5}}
-.promo-price{font-family:"DM Serif Display",serif;font-size:1.55rem;line-height:1.2;margin:.25rem 0 .5rem}
+.promo-price{font-family:"DM Serif Display",serif;font-size:1.55rem;line-height:1.35;margin:.25rem 0 .5rem}
 .promo-card p.promo-text{color:var(--muted);margin:.25rem 0 18px}
 @media (prefers-reduced-motion: no-preference){.promo-card{animation:promoIn .25s ease-out}@keyframes promoIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}}
 .about-flex{display:grid;gap:24px}
 @media(min-width:800px){.about-flex{grid-template-columns:.9fr 1.1fr;align-items:center}}
 .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--gold-2)}
+/* ---- Motion: WebAI services (tasteful, reduced-motion safe) ---- */
+@media (prefers-reduced-motion: no-preference){
+  /* Hero entrance, staggered */
+  .hero h1{animation:heroUp .7s ease-out both}
+  .hero .lead{animation:heroUp .7s .1s ease-out both}
+  .hero .hero-ctas{animation:heroUp .7s .2s ease-out both}
+  .hero .hero-points{animation:heroUp .7s .3s ease-out both}
+  .hero .phone-mock{animation:heroUp .8s .35s ease-out both}
+  @keyframes heroUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  /* Live chat demo: bubbles arrive one by one, like a real conversation */
+  .phone-mock .msg{animation:msgIn .45s ease-out both}
+  .phone-mock .msg:nth-of-type(2){animation-delay:.9s}
+  .phone-mock .msg:nth-of-type(3){animation-delay:1.5s}
+  .phone-mock .msg:nth-of-type(4){animation-delay:2.1s}
+  @keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  .badge-live{animation:livePulse 2.6s ease-in-out infinite}
+  @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.72}}
+  /* Hero glow drift */
+  .hero{position:relative}
+  .hero .wrap{position:relative;z-index:1}
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+  .hero::before{width:420px;height:420px;background:rgba(14,107,79,.22);top:-120px;right:-60px;animation:drift 16s ease-in-out infinite alternate}
+  .hero::after{width:360px;height:360px;background:rgba(245,184,31,.26);bottom:-140px;left:-80px;animation:drift 19s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translate(0,0)}to{transform:translate(-30px,24px)}}
+  /* Scroll reveal (hidden state only when JS adds .reveal-ready) */
+  html.reveal-ready .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease-out,transform .6s ease-out,box-shadow .25s ease}
+  html.reveal-ready .reveal.in{opacity:1;transform:none}
+  .grid .reveal:nth-child(2){transition-delay:.08s}
+  .grid .reveal:nth-child(3){transition-delay:.16s}
+  .steps .reveal:nth-child(2){transition-delay:.07s}
+  .steps .reveal:nth-child(3){transition-delay:.14s}
+  .steps .reveal:nth-child(4){transition-delay:.21s}
+  .steps .reveal:nth-child(5){transition-delay:.28s}
+  /* Sample tiles: slow gradient pan */
+  .sample-visual{background-size:200% 200%;animation:svPan 14s ease-in-out infinite alternate}
+  @keyframes svPan{from{background-position:0% 0%}to{background-position:100% 100%}}
+  /* Buttons: gentle lift on hover */
+  .btn:hover{transform:translateY(-2px)}
+}
+@media (hover:hover){
+  .card:hover,.step:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(10,74,54,.12)}
+}
 </style>
 </head>
 <body>
@@ -158,62 +216,61 @@ footer a{color:#fff;font-weight:700}
 <!-- HERO -->
 <div class="hero"><div class="wrap hero-grid">
 <div>
-<span class="eyebrow">● DikoWebAI — For Fort McMurray small businesses</span>
-<h1>Your business, open 24/7 — even when you’re busy, on a job, or asleep.</h1>
-<p class="lead"><strong style="color:var(--ink)">DikoWebAI</strong> — Web &amp; AI Services for Fort McMurray small businesses. We build you a proper website, fix up your Facebook Page, and set up a friendly Messenger assistant that answers customers right away. You focus on the work. We help you stop missing inquiries.</p>
+<h1>Your business, open 24/7, even when you’re busy, on a job, or asleep.</h1>
+<p class="lead"><strong style="color:var(--ink)">DikoWebAI</strong>: Web &amp; AI Services for Fort McMurray small businesses. We build you a proper website, fix up your Facebook Page, and set up a friendly Messenger assistant that answers customers right away. You focus on the work. We help you stop missing inquiries.</p>
 <div class="hero-ctas">
 <a class="btn btn-gold" href="https://m.me/FortMcMurrayWebAI" target="_blank" rel="noopener">Get a Free Sample →</a>
 <a class="btn btn-outline" href="#services">See All 7 Services</a>
 </div>
 <div class="hero-points"><span>No long-term contract</span><span>Setup in about 1–2 weeks</span><span>You deal directly with Rod</span></div>
-<p style="margin-top:14px;font-size:.94rem;color:var(--muted)">Pilot offer: free sample first — before you pay anything. Message us on Messenger for your exact rate.</p>
+<p style="margin-top:14px;font-size:.94rem;color:var(--muted)">Pilot offer: free sample first, before you pay anything. Message us on Messenger for your exact rate.</p>
 </div>
 <div class="phone-mock" aria-label="Example of how the Messenger assistant works">
 <div class="phone-head"><strong>Messenger Assistant</strong><span class="badge-live">● ONLINE 24/7</span></div>
 <div class="msg"><small>Customer • 9:42 PM</small>Hi! Do you have availability this weekend? How much would it cost?</div>
-<div class="msg ai"><small>Assistant • Instant reply</small>Hi there! Thanks for messaging us. We’d be happy to help. Could you share a few details about what you need? Rod will personally review it and send you an exact quote within the day — we never guess prices here.</div>
+<div class="msg ai"><small>Assistant • Instant reply</small>Hi there! Thanks for messaging us. We’d be happy to help. Could you share a few details about what you need? Rod will personally review it and send you an exact quote within the day. We never guess prices here.</div>
 <div class="msg"><small>Customer</small>Perfect, thank you!</div>
-<p style="font-size:.85rem;color:var(--muted);margin:6px 2px 0">Fast, polite, and helpful — day or night. Final quotes are <strong>always</strong> approved by Rod personally.</p>
+<p style="font-size:.85rem;color:var(--muted);margin:6px 2px 0">Fast, polite, and helpful, day or night. Final quotes are <strong>always</strong> approved by Rod personally.</p>
 </div>
 </div></div>
 
 <!-- PROBLEM -->
 <section class="problem"><div class="wrap">
-<div class="section-head"><div class="kicker" style="color:var(--gold-2)">The everyday problem</div><h2>When you can’t reply fast, customers don’t wait.</h2><p>Most small business owners aren’t ignoring messages — they’re working. But a customer who hears nothing often just messages the next business on Google or Facebook.</p></div>
+<div class="section-head"><h2>When you can’t reply fast, customers don’t wait.</h2><p>Most small business owners aren’t ignoring messages, they’re working. But a customer who hears nothing often just messages the next business on Google or Facebook.</p></div>
 <div class="grid grid-3">
-<article class="card"><div class="icon">🔧</div><h3>You’re on a job</h3><p>You’re under a sink, on a roof, welding, driving, or with a client. Your phone buzzes — but you can’t stop to type a proper reply.</p></article>
-<article class="card"><div class="icon">🍳</div><h3>You’re in the kitchen or cleaning</h3><p>Hands busy cooking, cleaning a home, detailing a car, or cutting hair. By the time you check your phone hours later, the customer has already booked someone else.</p></article>
-<article class="card"><div class="icon">🌙</div><h3>It’s late at night</h3><p>Many people browse and message after work — at 9, 10, 11 PM. If no one answers until morning, that inquiry can be gone.</p></article>
+<article class="card"><h3>🔧 You’re on a job</h3><p>You’re under a sink, on a roof, welding, driving, or with a client. Your phone buzzes, but you can’t stop to type a proper reply.</p></article>
+<article class="card"><h3>🍳 You’re in the kitchen or cleaning</h3><p>Hands busy cooking, cleaning a home, detailing a car, or cutting hair. By the time you check your phone hours later, the customer has already booked someone else.</p></article>
+<article class="card"><h3>🌙 It’s late at night</h3><p>Many people browse and message after work, at 9, 10, 11 PM. If no one answers until morning, that inquiry can be gone.</p></article>
 </div>
 <p style="margin-top:20px;font-weight:700;font-size:1.05rem">That’s exactly what this service fixes: a website that works all day, and an assistant that answers right away.</p>
 </div></section>
 
 <!-- SERVICES -->
 <section id="services"><div class="wrap">
-<div class="section-head"><div class="kicker">What we do</div><h2>7 services that work together as one system</h2><p>You can start with the pilot package, then keep what you need month to month. Here’s exactly what each service is, what you get, and why it helps — in plain language.</p></div>
+<div class="section-head"><h2>7 services that work together as one system</h2><p>You can start with the pilot package, then keep what you need month to month. Here’s exactly what each service is, what you get, and why it helps, in plain language.</p></div>
 <div class="grid grid-2">
 
-<article class="card service-card"><div class="service-num">Service 1 of 7</div><div class="icon">🌐</div><h3>Business Website with Quote Form</h3><p>Your own website with your own address — not just a Facebook Page. It shows up on Google, stays open 24/7, and lets customers inquire anytime.</p><ul><li>Your services, hours, location &amp; photos in one place</li><li>Easy to find on Google when people search</li><li>Quote / request form so customers can inquire anytime — even at midnight</li><li>Tap-to-message buttons for phones</li></ul><div class="why">Why it helps: Facebook is rented space. Your website is <em>your</em> store on the internet — you own it and control it.</div></article>
+<article class="card service-card"><div class="service-num">Service 1 of 7</div><h3>🌐 Business Website with Quote Form</h3><p>Your own website with your own address, not just a Facebook Page. It shows up on Google, stays open 24/7, and lets customers inquire anytime.</p><ul><li>Your services, hours, location &amp; photos in one place</li><li>Easy to find on Google when people search</li><li>Quote / request form so customers can inquire anytime, even at midnight</li><li>Tap-to-message buttons for phones</li></ul><div class="why">Why it helps: Facebook is rented space. Your website is <em>your</em> store on the internet. You own it and control it.</div></article>
 
-<article class="card service-card"><div class="service-num">Service 2 of 7</div><div class="icon">📘</div><h3>Facebook Page Setup &amp; Makeover</h3><p>A complete, tidy Facebook Page that looks trusted the moment a customer lands on it.</p><ul><li>Proper profile photo, cover, and bio</li><li>Services listed clearly</li><li>Correct hours, address &amp; contact buttons</li><li>Clean, complete look — no empty sections</li></ul><div class="why">Why it helps: Customers check your Page before they message. A complete Page builds trust in seconds.</div></article>
+<article class="card service-card"><div class="service-num">Service 2 of 7</div><h3>📘 Facebook Page Setup &amp; Makeover</h3><p>A complete, tidy Facebook Page that looks trusted the moment a customer lands on it.</p><ul><li>Proper profile photo, cover, and bio</li><li>Services listed clearly</li><li>Correct hours, address &amp; contact buttons</li><li>Clean, complete look, no empty sections</li></ul><div class="why">Why it helps: Customers check your Page before they message. A complete Page builds trust in seconds.</div></article>
 
-<article class="card service-card"><div class="service-num">Service 3 of 7</div><div class="icon">🤖</div><h3>24/7 Messenger AI Assistant</h3><p>A friendly assistant on your Messenger that answers common questions instantly — day or night, weekends included.</p><ul><li>Instant answers about services, hours &amp; location</li><li>Collects the details you need for a quote</li><li><strong>Never gives final quotes or prices</strong> — Rod approves every quote personally</li><li>Rod personally reads messages &amp; replies within the day</li></ul><div class="why">Why it helps: Customers get a reply in seconds instead of hours, so fewer inquiries slip away to competitors.</div></article>
+<article class="card service-card"><div class="service-num">Service 3 of 7</div><h3>🤖 24/7 Messenger AI Assistant</h3><p>A friendly assistant on your Messenger that answers common questions instantly, day or night, weekends included.</p><ul><li>Instant answers about services, hours &amp; location</li><li>Collects the details you need for a quote</li><li><strong>Never gives final quotes or prices</strong>. Rod approves every quote personally</li><li>Rod personally reads messages &amp; replies within the day</li></ul><div class="why">Why it helps: Customers get a reply in seconds instead of hours, so fewer inquiries slip away to competitors.</div></article>
 
-<article class="card service-card"><div class="service-num">Service 4 of 7</div><div class="icon">📱</div><h3>App Icon on Your Customers’ Phones</h3><p>Your website can be saved to a customer’s phone home screen — just like an app, with your name and icon.</p><ul><li>No app store download needed</li><li>One tap to reach you again</li><li>Works on iPhone and Android</li></ul><div class="why">Why it helps: Repeat customers can find you in one tap instead of searching Google again.</div></article>
+<article class="card service-card"><div class="service-num">Service 4 of 7</div><h3>📱 App Icon on Your Customers’ Phones</h3><p>Your website can be saved to a customer’s phone home screen, just like an app, with your name and icon.</p><ul><li>No app store download needed</li><li>One tap to reach you again</li><li>Works on iPhone and Android</li></ul><div class="why">Why it helps: Repeat customers can find you in one tap instead of searching Google again.</div></article>
 
-<article class="card service-card"><div class="service-num">Service 5 of 7</div><div class="icon">📸</div><h3>Monthly Content — 8 to 12 Posts</h3><p>Regular Facebook posts made from <strong>your real photos</strong> — your food, your work, your shop. Not stock photos.</p><ul><li>8 to 12 posts per month</li><li>Captions written for you</li><li>Posts scheduled ahead of time</li><li>Made from photos you send us of your real work</li></ul><div class="why">Why it helps: A Page that posts regularly looks active and open for business. Quiet Pages look closed.</div></article>
+<article class="card service-card"><div class="service-num">Service 5 of 7</div><h3>📸 Monthly Content: 8 to 12 Posts</h3><p>Regular Facebook posts made from <strong>your real photos</strong>: your food, your work, your shop. Not stock photos.</p><ul><li>8 to 12 posts per month</li><li>Captions written for you</li><li>Posts scheduled ahead of time</li><li>Made from photos you send us of your real work</li></ul><div class="why">Why it helps: A Page that posts regularly looks active and open for business. Quiet Pages look closed.</div></article>
 
-<article class="card service-card"><div class="service-num">Service 6 of 7</div><div class="icon">⭐</div><h3>Review &amp; Comment Replies</h3><p>Every Google and Facebook review and comment answered politely and quickly — good or bad.</p><ul><li>Thank-you replies for positive reviews</li><li>Calm, professional replies for negative ones</li><li>Comments on your posts answered too</li></ul><div class="why">Why it helps: People read how you respond. Polite, fast replies show you care — even when a review isn’t fair.</div></article>
+<article class="card service-card"><div class="service-num">Service 6 of 7</div><h3>⭐ Review &amp; Comment Replies</h3><p>Every Google and Facebook review and comment answered politely and quickly, good or bad.</p><ul><li>Thank-you replies for positive reviews</li><li>Calm, professional replies for negative ones</li><li>Comments on your posts answered too</li></ul><div class="why">Why it helps: People read how you respond. Polite, fast replies show you care, even when a review isn’t fair.</div></article>
 
-<article class="card service-card"><div class="service-num">Service 7 of 7</div><div class="icon">📋</div><h3>Lead Log &amp; Monthly Report</h3><p>No guessing. You get a simple log of who inquired, and a plain-language report each month.</p><ul><li>Simple log of inquiries / leads</li><li>Monthly report: what was posted, what came in, what happened</li><li>Written in plain language — no confusing charts or jargon</li></ul><div class="why">Why it helps: You can actually see what your website and Page are doing for you each month.</div></article>
+<article class="card service-card"><div class="service-num">Service 7 of 7</div><h3>📋 Lead Log &amp; Monthly Report</h3><p>No guessing. You get a simple log of who inquired, and a plain-language report each month.</p><ul><li>Simple log of inquiries / leads</li><li>Monthly report: what was posted, what came in, what happened</li><li>Written in plain language, no confusing charts or jargon</li></ul><div class="why">Why it helps: You can actually see what your website and Page are doing for you each month.</div></article>
 
-<article class="card" style="background:var(--emerald);color:#fff;border-color:var(--emerald)"><h3 style="color:#fff;font-size:1.3rem">Not sure what you need most?</h3><p style="color:#d6efe0">That’s normal. Tell us about your business in a quick Messenger chat and we’ll point you to the best starting point — no pressure, no obligation.</p><a class="btn btn-gold btn-block" href="https://m.me/FortMcMurrayWebAI" target="_blank" rel="noopener" style="margin-top:12px">Start with a Free Sample</a><p style="color:#a9d4bc;font-size:.88rem;margin-top:10px">Free sample = a sample post or homepage preview for <em>your</em> business, made before you pay anything.</p></article>
+<article class="card" style="background:var(--emerald);color:#fff;border-color:var(--emerald)"><h3 style="color:#fff;font-size:1.3rem">Not sure what you need most?</h3><p style="color:#d6efe0">That’s normal. Tell us about your business in a quick Messenger chat and we’ll point you to the best starting point, with no pressure and no obligation.</p><a class="btn btn-gold btn-block" href="https://m.me/FortMcMurrayWebAI" target="_blank" rel="noopener" style="margin-top:12px">Start with a Free Sample</a><p style="color:#a9d4bc;font-size:.88rem;margin-top:10px">Free sample = a sample post or homepage preview for <em>your</em> business, made before you pay anything.</p></article>
 </div>
 </div></section>
 
 <!-- WHO IT'S FOR -->
 <section style="background:var(--bg-soft);padding-top:44px;padding-bottom:44px"><div class="wrap">
-<div class="section-head"><div class="kicker">Who it’s for</div><h2>Made for Fort McMurray small businesses</h2><p>If customers find you on Facebook or Google and message you to ask about price or availability, this was built for you.</p></div>
+<div class="section-head"><h2>Made for Fort McMurray small businesses</h2><p>If customers find you on Facebook or Google and message you to ask about price or availability, this was built for you.</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px">
 <span class="tag" style="font-size:.85rem;text-transform:none;letter-spacing:0;padding:8px 14px">🍽️ Restaurants &amp; food businesses</span>
 <span class="tag" style="font-size:.85rem;text-transform:none;letter-spacing:0;padding:8px 14px">🧹 Cleaning &amp; detailing</span>
@@ -226,21 +283,21 @@ footer a{color:#fff;font-weight:700}
 
 <!-- SAMPLE WORK -->
 <section id="samples"><div class="wrap">
-<div class="section-head"><div class="kicker">Samples &amp; previews</div><h2>See the work — honestly labelled</h2><p>These are samples and previews that show the style and quality you can expect. We don’t use fake testimonials or invented results — what you see below is real sample work, labelled as such.</p></div>
+<div class="section-head"><h2>See the work, honestly labelled</h2><p>These are samples and previews that show the style and quality you can expect. We don’t use fake testimonials or invented results. What you see below is real sample work, labelled as such.</p></div>
 <div class="grid grid-3">
-<article class="card"><div class="sample-visual sv1">Homepage preview —<br>Cleaning &amp; Detailing Business</div><span class="tag">Sample / Preview</span><h3 style="margin-top:10px">Cleaning business homepage preview</h3><p>A full homepage preview built for a Fort McMurray cleaning &amp; detailing business — services, quote form, and tap-to-message buttons, made to show how a local cleaning business can take inquiries 24/7.</p></article>
-<article class="card"><div class="sample-visual sv2">“Sunday is Family Day!”<br>Kamayan Special Poster</div><span class="tag">Sample Poster</span><h3 style="margin-top:10px">Kamayan / family-day poster</h3><p>A sample promotional poster for a Filipino restaurant’s family-day Kamayan special — the kind of monthly content post included in the 8–12 posts service, made to look appetizing and shareable.</p></article>
-<article class="card"><div class="sample-visual sv3">You’re looking at it —<br>This Website + Our Facebook Page</div><span class="tag">Live Sample</span><h3 style="margin-top:10px">This website &amp; our Facebook Page</h3><p>This website itself — and our Facebook Page <a href="https://www.facebook.com/FortMcMurrayWebAI" target="_blank" rel="noopener"><strong>@FortMcMurrayWebAI</strong></a> — are live samples of our work. Our reels and videos are there too. Judge the quality by what you can see and tap right now.</p><a class="btn btn-outline btn-sm" href="https://www.facebook.com/FortMcMurrayWebAI" target="_blank" rel="noopener" style="margin-top:8px">Visit Our Facebook Page →</a></article>
+<article class="card"><div class="sample-visual sv1">Homepage preview:<br>Cleaning &amp; Detailing Business</div><span class="tag">Sample / Preview</span><h3 style="margin-top:10px">Cleaning business homepage preview</h3><p>A full homepage preview built for a Fort McMurray cleaning &amp; detailing business: services, quote form, and tap-to-message buttons, made to show how a local cleaning business can take inquiries 24/7.</p></article>
+<article class="card"><div class="sample-visual sv2">“Sunday is Family Day!”<br>Kamayan Special Poster</div><span class="tag">Sample Poster</span><h3 style="margin-top:10px">Kamayan / family-day poster</h3><p>A sample promotional poster for a Filipino restaurant’s family-day Kamayan special, the kind of monthly content post included in the 8–12 posts service, made to look appetizing and shareable.</p></article>
+<article class="card"><div class="sample-visual sv3">You’re looking at it:<br>This Website + Our Facebook Page</div><span class="tag">Live Sample</span><h3 style="margin-top:10px">This website &amp; our Facebook Page</h3><p>This website itself, and our Facebook Page <a href="https://www.facebook.com/FortMcMurrayWebAI" target="_blank" rel="noopener"><strong>@FortMcMurrayWebAI</strong></a> are live samples of our work. Our reels and videos are there too. Judge the quality by what you can see and tap right now.</p><a class="btn btn-outline btn-sm" href="https://www.facebook.com/FortMcMurrayWebAI" target="_blank" rel="noopener" style="margin-top:8px">Visit Our Facebook Page →</a></article>
 </div>
 </div></section>
 
 <!-- HOW IT WORKS -->
 <section id="how" style="background:var(--bg-soft)"><div class="wrap">
-<div class="section-head"><div class="kicker">How it works</div><h2>Simple, from first message to launch</h2></div>
+<div class="section-head"><h2>Simple, from first message to launch</h2></div>
 <div class="steps">
 <div class="step"><div class="step-n">1</div><h3>Message us / free sample</h3><p style="color:var(--muted);font-size:.94rem">Send us a message on Messenger. Ask for a free sample for your business.</p></div>
-<div class="step"><div class="step-n">2</div><h3>Quick chat</h3><p style="color:var(--muted);font-size:.94rem">We talk briefly about your business and what you need most — website, replies, posts, or all of it.</p></div>
-<div class="step"><div class="step-n">3</div><h3>We build (1–2 weeks)</h3><p style="color:var(--muted);font-size:.94rem">We build your website, Page, assistant, and first content — usually in about 1 to 2 weeks.</p></div>
+<div class="step"><div class="step-n">2</div><h3>Quick chat</h3><p style="color:var(--muted);font-size:.94rem">We talk briefly about your business and what you need most: website, replies, posts, or all of it.</p></div>
+<div class="step"><div class="step-n">3</div><h3>We build (1–2 weeks)</h3><p style="color:var(--muted);font-size:.94rem">We build your website, Page, assistant, and first content, usually in about 1 to 2 weeks.</p></div>
 <div class="step"><div class="step-n">4</div><h3>You review &amp; approve</h3><p style="color:var(--muted);font-size:.94rem">You see everything first. Nothing goes live until you’re happy with it.</p></div>
 <div class="step"><div class="step-n">5</div><h3>Launch &amp; monthly care</h3><p style="color:var(--muted);font-size:.94rem">We launch, then handle monthly content, replies, lead log, and your monthly report.</p></div>
 </div>
@@ -249,8 +306,7 @@ footer a{color:#fff;font-weight:700}
 <!-- PILOT -->
 <section class="pilot" id="pilot"><div class="wrap">
 <div class="pilot-box">
-<div class="kicker">Pilot offer</div>
-<h2>Start simple. No long-term contract.</h2>
+<h2>Start simple, with no long-term contract.</h2>
 <p style="color:var(--muted)">One simple pilot to get you fully set up and running, so you can see the value before deciding anything long-term.</p>
 <div class="incl">
 <div>Business website with quote form</div>
@@ -259,10 +315,10 @@ footer a{color:#fff;font-weight:700}
 <div>Setup in about 1–2 weeks</div>
 <div>No long-term contract</div>
 </div>
-<p style="font-size:.92rem;color:var(--muted);max-width:560px;margin:0 auto 18px;text-align:left">Domain name not included — it is registered in your own name (about $15–25/year for a .ca, paid by you directly), so you own it always. We use reliable free hosting where it fits, so there is no monthly hosting fee to start.</p>
-<a class="btn btn-primary btn-block" href="https://m.me/FortMcMurrayWebAI" target="_blank" rel="noopener" style="font-size:1.05rem;padding:16px">Claim the Pilot — Message Us on Messenger</a>
-<p style="font-size:.9rem;color:var(--muted);margin-top:14px;text-align:left">After the pilot, your monthly rate depends on what your business needs — message us on Messenger for your exact rate. If you ever run Facebook ads, ad spend is separate and paid by you directly to Facebook. We never mark it up or hide it.</p>
-<p style="font-size:.9rem"><strong>Not ready to pay?</strong> Ask for a <a href="https://m.me/FortMcMurrayWebAI" target="_blank" rel="noopener">free sample first</a> — a sample post or homepage preview for your business, with no obligation.</p>
+<p style="font-size:.92rem;color:var(--muted);max-width:560px;margin:0 auto 18px;text-align:left">Domain name not included. It is registered in your own name (about $15–25/year for a .ca, paid by you directly), so you own it always. We use reliable free hosting where it fits, so there is no monthly hosting fee to start.</p>
+<a class="btn btn-primary btn-block" href="https://m.me/FortMcMurrayWebAI" target="_blank" rel="noopener" style="font-size:1.05rem;padding:16px">Claim the Pilot: Message Us on Messenger</a>
+<p style="font-size:.9rem;color:var(--muted);margin-top:14px;text-align:left">After the pilot, your monthly rate depends on what your business needs. Message us on Messenger for your exact rate. If you ever run Facebook ads, ad spend is separate and paid by you directly to Facebook. We never mark it up or hide it.</p>
+<p style="font-size:.9rem"><strong>Not ready to pay?</strong> Ask for a <a href="https://m.me/FortMcMurrayWebAI" target="_blank" rel="noopener">free sample first</a>, a sample post or homepage preview for your business, with no obligation.</p>
 </div>
 </div></section>
 
@@ -271,34 +327,34 @@ footer a{color:#fff;font-weight:700}
 <div class="about-flex">
 <div style="text-align:center"><img class="avatar" style="margin:0 auto" src="rod-owner.jpg" alt="Rodelio Villaverde (Rod), owner of DikoWebAI" width="120" height="120"><h3 style="margin-top:14px;font-size:1.3rem">Rodelio Villaverde (Rod) — Owner</h3><p style="color:var(--muted)">Fort McMurray, Alberta<br>Owner-operated, local</p><a class="btn btn-outline btn-sm" href="https://www.facebook.com/FortMcMurrayWebAI" target="_blank" rel="noopener">facebook.com/FortMcMurrayWebAI</a></div>
 <div>
-<div class="kicker">About</div><h2>You deal directly with Rod — not a call centre.</h2>
-<p>DikoWebAI is a local, owner-operated business run by Rodelio Villaverde (Rod) right here in Fort McMurray — Web &amp; AI Services for Fort McMurray small businesses. When you message us, you’re talking to Rod, the owner — the same person who builds your website and approves your quotes. On Facebook, you’ll find us as Fort McMurray Web &amp; AI Services (@FortMcMurrayWebAI) — same business, same Rod.</p>
-<p>No big agency. No call centre. No being passed around. Personal replies within the day, and a service built specifically for small businesses: simple to start, affordable pilot, and no long-term contract locking you in.</p>
-<ul style="padding-left:18px;color:var(--muted)"><li><strong style="color:var(--ink)">Local:</strong> based in Fort McMurray, serving Fort McMurray businesses</li><li><strong style="color:var(--ink)">Personal:</strong> Rod reads your messages and replies within the day</li><li><strong style="color:var(--ink)">Honest:</strong> the assistant never invents prices — every quote is approved by Rod</li></ul>
+<h2>You deal directly with Rod, not a call centre.</h2>
+<p>DikoWebAI is a local, owner-operated business run by Rodelio Villaverde (Rod) right here in Fort McMurray: Web &amp; AI Services for Fort McMurray small businesses. When you message us, you’re talking to Rod, the owner, the same person who builds your website and approves your quotes. On Facebook, you’ll find us as Fort McMurray Web &amp; AI Services (@FortMcMurrayWebAI), same business, same Rod.</p>
+<p>No big agency, no call centre, and no being passed around. Personal replies within the day, and a service built specifically for small businesses: simple to start, affordable pilot, and no long-term contract locking you in.</p>
+<ul style="padding-left:18px;color:var(--muted)"><li><strong style="color:var(--ink)">Local:</strong> based in Fort McMurray, serving Fort McMurray businesses</li><li><strong style="color:var(--ink)">Personal:</strong> Rod reads your messages and replies within the day</li><li><strong style="color:var(--ink)">Honest:</strong> the assistant never invents prices. Every quote is approved by Rod.</li></ul>
 </div>
 </div>
 </div></section>
 
 <!-- FAQ -->
 <section style="background:var(--bg-soft)" id="faq"><div class="wrap" style="max-width:820px">
-<div class="section-head"><div class="kicker">Questions</div><h2>Frequently asked questions</h2><p>Tap a question to see the answer. Still unsure? Message us — we’re happy to explain in plain language.</p></div>
+<div class="section-head"><h2>Frequently asked questions</h2><p>Tap a question to see the answer. Still unsure? Message us. We’re happy to explain in plain language.</p></div>
 <div id="faqList">
-<div class="faq-item"><button class="faq-q" aria-expanded="false">How much does it cost? <span class="chev">▾</span></button><div class="faq-a">The pilot includes your website, Facebook Page setup, and the 24/7 Messenger assistant, with no long-term contract. Your exact rate depends on what your business needs. Message us on Messenger for your exact rate — we’ll tell you plainly before you commit to anything.</div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">How much does it cost? <span class="chev">▾</span></button><div class="faq-a">The pilot includes your website, Facebook Page setup, and the 24/7 Messenger assistant, with no long-term contract. Your exact rate depends on what your business needs. Message us on Messenger for your exact rate. We’ll tell you plainly before you commit to anything.</div></div>
 <div class="faq-item"><button class="faq-q" aria-expanded="false">How long does setup take? <span class="chev">▾</span></button><div class="faq-a">Usually about <strong>1 to 2 weeks</strong> from our first chat to launch, as long as we have your photos, hours, and business details. You review and approve everything before it goes live.</div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">Do I need a website if I already have a Facebook Page? <span class="chev">▾</span></button><div class="faq-a">Yes — they do different jobs. Your Facebook Page is rented space: Facebook controls it and can change the rules anytime. Your website is <em>your own</em> address on Google that you own and control, open 24/7 with your quote form. Together, they’re much stronger than either one alone.</div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">Will the assistant give wrong prices? <span class="chev">▾</span></button><div class="faq-a"><strong>No.</strong> The assistant <strong>never</strong> gives final quotes or prices. It answers common questions and collects the details needed — then Rod personally reviews and approves every quote before it’s sent to the customer. Rod also personally reads messages and replies within the day.</div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">Do I need to provide photos? <span class="chev">▾</span></button><div class="faq-a">Yes — and that’s a good thing. Your monthly posts are made from <strong>real photos of your work, food, or business</strong>, not stock photos. Real photos build real trust. Just send us photos from your phone; we’ll take care of captions and scheduling.</div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">Is there a contract? <span class="chev">▾</span></button><div class="faq-a">No long-term contract. The pilot is a one-time setup plus the first month. After that, it’s month-to-month based on what you need — you’re not locked in.</div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">Can I see a sample first? <span class="chev">▾</span></button><div class="faq-a">Yes — and we recommend it. Ask us on Messenger for a <strong>free sample</strong>: a sample post or a homepage preview made for your business. You pay nothing until you’ve seen the quality and decide it’s right for you.</div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">What businesses is this for? <span class="chev">▾</span></button><div class="faq-a">Local small businesses in the Fort McMurray area — restaurants and food businesses, cleaning and detailing, trades and home services, salons, small shops, and other local services. If customers message you to ask about price or availability, it’s likely a fit.</div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">Does the setup include my domain name and hosting? <span class="chev">▾</span></button><div class="faq-a">The setup covers building your website, Facebook Page, and Messenger assistant. Your domain name — your web address, about $15–25/year for a .ca — is registered in your own name and paid by you directly, so you own it, always. We will guide you step by step. For most small business sites we use reliable free hosting, so there is usually no monthly hosting fee to start. If a site later needs paid hosting, for example for an online store, we will tell you the cost first — no surprises.</div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">Do I get the logins for my website and domain? <span class="chev">▾</span></button><div class="faq-a">Yes. Your domain and website are yours — you are the owner/admin and your passwords stay with you. We work through collaborator/developer access, never by sharing passwords. At handover you get a simple list of where everything is, plus renewal dates and costs.</div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Do I need a website if I already have a Facebook Page? <span class="chev">▾</span></button><div class="faq-a">Yes. They do different jobs. Your Facebook Page is rented space: Facebook controls it and can change the rules anytime. Your website is <em>your own</em> address on Google that you own and control, open 24/7 with your quote form. Together, they’re much stronger than either one alone.</div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Will the assistant give wrong prices? <span class="chev">▾</span></button><div class="faq-a"><strong>No.</strong> The assistant <strong>never</strong> gives final quotes or prices. It answers common questions and collects the details needed. Then Rod personally reviews and approves every quote before it’s sent to the customer. Rod also personally reads messages and replies within the day.</div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Do I need to provide photos? <span class="chev">▾</span></button><div class="faq-a">Yes, and that’s a good thing. Your monthly posts are made from <strong>real photos of your work, food, or business</strong>, not stock photos. Real photos build real trust. Just send us photos from your phone; we’ll take care of captions and scheduling.</div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Is there a contract? <span class="chev">▾</span></button><div class="faq-a">No long-term contract. The pilot is a one-time setup plus the first month. After that, it’s month-to-month based on what you need. You’re not locked in.</div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Can I see a sample first? <span class="chev">▾</span></button><div class="faq-a">Yes, and we recommend it. Ask us on Messenger for a <strong>free sample</strong>: a sample post or a homepage preview made for your business. You pay nothing until you’ve seen the quality and decide it’s right for you.</div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">What businesses is this for? <span class="chev">▾</span></button><div class="faq-a">Local small businesses in the Fort McMurray area: restaurants and food businesses, cleaning and detailing, trades and home services, salons, small shops, and other local services. If customers message you to ask about price or availability, it’s likely a fit.</div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Does the setup include my domain name and hosting? <span class="chev">▾</span></button><div class="faq-a">The setup covers building your website, Facebook Page, and Messenger assistant. Your domain name (your web address, about $15–25/year for a .ca) is registered in your own name and paid by you directly, so you own it, always. We will guide you step by step. For most small business sites we use reliable free hosting, so there is usually no monthly hosting fee to start. If a site later needs paid hosting, for example for an online store, we will tell you the cost first. No surprises.</div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Do I get the logins for my website and domain? <span class="chev">▾</span></button><div class="faq-a">Yes. Your domain and website are yours. You are the owner/admin and your passwords stay with you. We work through collaborator/developer access, never by sharing passwords. At handover you get a simple list of where everything is, plus renewal dates and costs.</div></div>
 </div>
 </div></section>
 
 <!-- FORM -->
 <section id="quote"><div class="wrap" style="max-width:760px">
-<div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto"><div class="kicker">Get started</div><h2>Ask for your free sample or a quote</h2><p>Fill this in, then tap the button — it will open Messenger so you can send it to us right away. Takes about a minute.</p></div>
+<div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto"><h2>Ask for your free sample or a quote</h2><p>Fill this in, then tap the button. It will open Messenger so you can send it to us right away. Takes about a minute.</p></div>
 <form id="quoteForm">
 <div class="grid grid-2" style="gap:14px">
 <div><label for="fName">Your name *</label><input id="fName" required placeholder="e.g. Maria Santos" autocomplete="name"></div>
@@ -312,17 +368,17 @@ footer a{color:#fff;font-weight:700}
 <label class="radio-pill"><input type="radio" name="need" value="All of it">All of it</label>
 </div></div>
 <div><label for="fReach">Best way to reach you</label><input id="fReach" placeholder="e.g. Messenger is best, or text me at…"></div>
-<div><label for="fMsg">Short message (optional)</label><textarea id="fMsg" placeholder="Tell us a little about your business — what you do, and what’s hardest about replying to customers right now."></textarea></div>
+<div><label for="fMsg">Short message (optional)</label><textarea id="fMsg" placeholder="Tell us a little about your business, what you do, and what’s hardest about replying to customers right now."></textarea></div>
 <button type="submit" class="btn btn-gold btn-block" style="font-size:1.05rem;padding:16px">Send via Messenger →</button>
-<p class="form-note">🔒 Privacy-friendly: the details you enter here are only used to reply to your inquiry. This form doesn’t store anything on a server — tapping the button opens Messenger with your message ready to send to <strong>@FortMcMurrayWebAI</strong>. Prefer to just chat? <a href="https://m.me/FortMcMurrayWebAI" target="_blank" rel="noopener">Message us directly</a>.</p>
+<p class="form-note">🔒 Privacy-friendly: the details you enter here are only used to reply to your inquiry. This form doesn’t store anything on a server. Tapping the button opens Messenger with your message ready to send to <strong>@FortMcMurrayWebAI</strong>. Prefer to just chat? <a href="https://m.me/FortMcMurrayWebAI" target="_blank" rel="noopener">Message us directly</a>.</p>
 <div class="success" id="formSuccess">Opening Messenger… If it didn’t open, <a href="https://m.me/FortMcMurrayWebAI" target="_blank" rel="noopener"><strong>tap here to go to m.me/FortMcMurrayWebAI</strong></a> and paste your message.</div>
 </form>
 </div></section>
 
 <!-- REVIEWS -->
 <section id="reviews" style="background:var(--bg-soft)"><div class="wrap" style="max-width:1000px">
-<div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto"><div class="kicker">Reviews</div><h2>Happy with our work?</h2><p>If we've helped your business, a Google review means a lot — it takes less than a minute, and it helps other Fort McMurray businesses find us.</p></div>
-<a href="https://g.page/r/CdltJevxr1ZnEBM/review" target="_blank" rel="noopener" style="display:block"><img src="google-review-banner.png" alt="Rate us on Google — scan the QR code to leave DikoWebAI a review" style="display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.10)"></a>
+<div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto"><h2>Happy with our work?</h2><p>If we've helped your business, a Google review means a lot. It takes less than a minute, and it helps other Fort McMurray businesses find us.</p></div>
+<a href="https://g.page/r/CdltJevxr1ZnEBM/review" target="_blank" rel="noopener" style="display:block"><img src="google-review-banner.png" alt="Rate us on Google. Scan the QR code to leave DikoWebAI a review" style="display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.10)"></a>
 <p style="text-align:center;margin:20px 0 0"><a class="btn btn-gold" href="https://g.page/r/CdltJevxr1ZnEBM/review" target="_blank" rel="noopener">Rate us on Google →</a></p>
 </div></section>
 </main>
@@ -345,6 +401,20 @@ footer a{color:#fff;font-weight:700}
 </div>
 
 <script>
+/* Scroll reveal: gentle fade-rise as sections enter view */
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  var targets = document.querySelectorAll('.section-head, .card, .step, .pilot-box, .faq-item, .about-flex > *, footer .wrap');
+  if (!targets.length) return;
+  document.documentElement.classList.add('reveal-ready');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -32px 0px'});
+  targets.forEach(function(el){ el.classList.add('reveal'); io.observe(el); });
+})();
 (function(){
   var btn = document.getElementById('menuBtn');
   var menu = document.getElementById('mobileMenu');

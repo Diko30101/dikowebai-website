@@ -43,10 +43,19 @@
   font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px}
 .diko-msg .diko-cta:hover{background:var(--diko-emerald-2)}
 
-.diko-chips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 2px;background:var(--diko-soft)}
-.diko-chip{border:1.5px solid var(--diko-emerald-2);color:var(--diko-emerald);background:#fff;border-radius:999px;
-  padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
-.diko-chip:hover{background:#e6f4ec}
+.diko-topics{position:relative;flex:none;background:var(--diko-soft);padding:8px 12px}
+.diko-topics-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  background:#fff;border:1.5px solid var(--diko-emerald-2);color:var(--diko-emerald);border-radius:12px;
+  padding:9px 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-align:left}
+.diko-topics-toggle:hover{background:#e6f4ec}
+.diko-topics-caret{transition:transform .15s ease;font-size:15px;line-height:1;flex:none}
+.diko-topics.open .diko-topics-caret{transform:rotate(180deg)}
+.diko-topics-menu{position:absolute;left:12px;right:12px;bottom:calc(100% - 2px);background:#fff;
+  border:1px solid var(--diko-line);border-radius:14px;box-shadow:0 14px 36px rgba(10,32,24,.25);
+  padding:6px;z-index:5;max-height:280px;overflow-y:auto}
+.diko-topic{display:block;width:100%;text-align:left;background:none;border:none;border-radius:10px;
+  padding:10px 12px;font:inherit;font-size:13.5px;font-weight:600;color:var(--diko-emerald);cursor:pointer}
+.diko-topic:hover{background:#e6f4ec}
 
 .diko-inputrow{display:flex;gap:8px;padding:11px 12px;border-top:1px solid var(--diko-line);background:#fff;flex:none}
 .diko-inputrow input{flex:1;border:1.5px solid var(--diko-line);border-radius:999px;padding:10px 15px;font:inherit;font-size:14px;outline:none;min-width:0}

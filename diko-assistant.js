@@ -601,7 +601,7 @@
     cta: 'Ask Rod on Messenger'
   };
 
-  var WELCOME = 'Hi! I\u2019m Diko, the DikoWebAI assistant. \uD83D\uDC4B I can answer quick questions about our 7 services, the pilot offer, and free samples — just type your question or tap a topic below.';
+  var WELCOME = 'Hi! I\u2019m Diko, the DikoWebAI assistant. \uD83D\uDC4B I can answer quick questions about our 7 services, the pilot offer, and free samples — just type your question or tap Sample questions below.';
   var GREETING = 'Hi! I\u2019m Diko \uD83D\uDC4B Questions about a website or AI assistant for your business? Ask me here.';
 
   var CHIPS = ['How much does it cost?', 'Get a free sample', 'What services do you offer?', 'Do I need a website if I have a Facebook Page?', 'How long does setup take?', 'Talk to Rod'];
@@ -631,14 +631,16 @@
         '<div><div class="diko-title">Diko — DikoWebAI Assistant</div><div class="diko-sub"><span class="on">\u25CF</span> Answers instantly \u2022 24/7</div></div>' +
         '<button class="diko-close" aria-label="Close chat">&times;</button></div>' +
       '<div class="diko-msgs"></div>' +
-      '<div class="diko-chips"></div>' +
+      '<div class="diko-topics"><button type="button" class="diko-topics-toggle" aria-expanded="false" aria-haspopup="true"><span>Sample questions</span><span class="diko-topics-caret">\u25BE</span></button><div class="diko-topics-menu" hidden></div></div>' +
       '<form class="diko-inputrow"><input type="text" placeholder="Type your question\u2026" aria-label="Type your question" autocomplete="off" maxlength="300"><button class="diko-send" type="submit">Send</button></form>' +
       '<div class="diko-foot">Automated assistant — for anything detailed, Rod replies personally on Messenger.</div>' +
     '</div>';
   document.body.appendChild(root);
 
   var msgs = root.querySelector('.diko-msgs');
-  var chipsBox = root.querySelector('.diko-chips');
+  var topicsBox = root.querySelector('.diko-topics');
+  var topicsToggle = root.querySelector('.diko-topics-toggle');
+  var topicsMenu = root.querySelector('.diko-topics-menu');
   var input = root.querySelector('.diko-inputrow input');
   var greeted = false, welcomed = false;
 
@@ -673,17 +675,31 @@
     msgs.scrollTop = msgs.scrollHeight;
   }
 
-  function showChips() {
-    chipsBox.innerHTML = '';
+  function closeTopics() {
+    topicsMenu.hidden = true;
+    topicsToggle.setAttribute('aria-expanded', 'false');
+    topicsBox.classList.remove('open');
+  }
+  function buildTopics() {
+    topicsMenu.innerHTML = '';
     CHIPS.forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'diko-chip';
+      b.className = 'diko-topic';
       b.textContent = c;
-      b.addEventListener('click', function () { ask(c === 'Talk to Rod' ? 'talk to Rod' : c); });
-      chipsBox.appendChild(b);
+      b.addEventListener('click', function () { closeTopics(); ask(c === 'Talk to Rod' ? 'talk to Rod' : c); });
+      topicsMenu.appendChild(b);
     });
   }
+  topicsToggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (topicsMenu.hidden) {
+      topicsMenu.hidden = false;
+      topicsToggle.setAttribute('aria-expanded', 'true');
+      topicsBox.classList.add('open');
+    } else closeTopics();
+  });
+  document.addEventListener('click', function (e) { if (!topicsBox.contains(e.target)) closeTopics(); });
 
   function ask(text) {
     var t = (text || '').trim();
@@ -696,10 +712,10 @@
 
   function openPanel() {
     root.classList.add('open');
-    if (!welcomed) { welcomed = true; addMsg('bot', WELCOME, null); showChips(); }
+    if (!welcomed) { welcomed = true; addMsg('bot', WELCOME, null); buildTopics(); }
     setTimeout(function () { input.focus(); }, 60);
   }
-  function closePanel() { root.classList.remove('open'); }
+  function closePanel() { closeTopics(); root.classList.remove('open'); }
 
   root.querySelector('.diko-launcher').addEventListener('click', function () { dismissGreet(); openPanel(); });
   root.querySelector('.diko-close').addEventListener('click', closePanel);
@@ -708,5 +724,5 @@
     ask(input.value);
     input.value = '';
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!topicsMenu.hidden) closeTopics(); else closePanel(); } });
 })();
