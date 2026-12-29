@@ -92,9 +92,10 @@
   <p>When you message our Page, Meta sends your message to us through its
   webhook so the assistant can reply. Your message is processed as follows:</p>
   <ul>
-    <li><strong>To generate a reply:</strong> your message is sent to the Grok
-    API (xAI), which generates the assistant&rsquo;s reply strictly from our
-    approved knowledge base.</li>
+    <li><strong>To generate a reply:</strong> your message is sent to
+    NVIDIA&rsquo;s AI service, which generates the assistant&rsquo;s reply
+    strictly from our approved knowledge base. If NVIDIA is unavailable, the
+    Grok API (xAI) is used as a backup.</li>
     <li><strong>To deliver the reply:</strong> the reply is sent back to you
     through Meta&rsquo;s Messenger Send API.</li>
   </ul>
@@ -121,8 +122,9 @@
   <h2>Sharing</h2>
   <div class="card">
     <p><strong>We do not sell your data.</strong> Your information is shared
-    only with the two services needed to run the assistant: xAI (Grok), to
-    generate replies, and Meta, to deliver them through Messenger. It is not
+    only with the services needed to run the assistant: NVIDIA, to generate
+    replies (with xAI&rsquo;s Grok as backup), and Meta, to deliver them
+    through Messenger. It is not
     shared with any other third party.</p>
   </div>
 
